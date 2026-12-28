@@ -3,9 +3,8 @@ import { FaPaperPlane, FaUser, FaLock } from "react-icons/fa";
 import api from "../api/api.js";
 
 const QuickTransfer = ({ account, onTransferSuccess }) => {
-
-  const [toAccount, setToAccount] = useState("")
-  const [amount, setAmount] = useState("")
+  const [toAccount, setToAccount] = useState("");
+  const [amount, setAmount] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
@@ -51,7 +50,7 @@ const QuickTransfer = ({ account, onTransferSuccess }) => {
         fromAccount: fromAccount,
         toAccount: toAccount.trim(),
         amount: Number(amount),
-        idempotencykey: `${Date.now()}-${Math.random()}`
+        idempotencykey: `${Date.now()}-${Math.random()}`,
       });
 
       setMessage(response.data.message || "Transaction completed successfully");
@@ -60,7 +59,6 @@ const QuickTransfer = ({ account, onTransferSuccess }) => {
       setAmount("");
 
       await onTransferSuccess();
-
     } catch (error) {
       console.log("Transfer Error:", error.response?.data || error.message);
 
@@ -72,49 +70,59 @@ const QuickTransfer = ({ account, onTransferSuccess }) => {
 
   return (
     <div
-      className="w-145 h-93 bg-[#020817]/90 relative left-[39%] bottom-11 rounded-4xl
-      border border-blue-400/40
-      backdrop-blur-xl
-      shadow-[0_0_10px_rgba(37,99,235,0.35)]"
+      className="w-full min-w-0 bg-[#020817]/90 rounded-4xl p-4 sm:p-6 lg:px-8
+border border-blue-400/40 backdrop-blur-xl shadow-[0_0_10px_rgba(37,99,235,0.35)]"
     >
-      <h1 className="text-white text-3xl font-serif relative left-19 top-[22px]">Quick Transfer</h1>
-
-      <div className="flex gap-2 items-center text-gray-400 font-serif absolute left-95 top-7">
-          <FaLock size={14} />
-          <span>Secure and Encrypted</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 className="flex gap-3 items-center text-white text-2xl lg:text-3xl font-serif">
+          <FaPaperPlane className="text-cyan-400" />
+          Quick Transfer
+        </h2>
+        <div className="hidden lg:flex gap-2 items-center text-gray-400 font-serif">
+          <FaLock size={14} /> Secure and Encrypted
+        </div>
       </div>
-
-      <FaPaperPlane size={30} className="relative left-8 bottom-3 text-cyan-400" />
-
-      <form className="relative top-3 left-9 w-[88%]" onSubmit={handleTransfer}>
-        
-        <h1 className="text-white text-lg font-serif mb-2 relative left-2">Account Number</h1>
-
-        <div className="w-full h-12 flex items-center gap-3 px-4 rounded-xl
-            bg-[#0b1733]
+      <form onSubmit={handleTransfer}>
+        <label
+          htmlFor="receiver"
+          className="block text-white text-lg font-serif mb-2"
+        >
+          Account Number
+        </label>
+        <div
+          className="w-full h-12 flex items-center gap-3 px-4 rounded-xl
+bg-[#0b1733]
             border border-blue-400/25
             focus-within:border-cyan-400
             transition-all duration-300
-          ">
-
-          <input type="text" placeholder="Enter Receiver Account Number"
+          "
+        >
+          <input
+            type="text"
+            id="receiver"
+            placeholder="Receiver account number"
             className="
-              w-full bg-transparent outline-none
+              min-w-0 flex-1 bg-transparent outline-none
               text-white placeholder:text-slate-400
               font-serif
-            " value={toAccount}
+            "
+            value={toAccount}
             onChange={(e) => setToAccount(e.target.value)}
           />
 
           <FaUser className="text-slate-400" />
         </div>
 
-        
-        <h1 className="text-white text-lg font-serif mt-5 mb-2 relative bottom-2 left-2">Enter Amount</h1>
+        <label
+          htmlFor="amount"
+          className="block text-white text-lg font-serif mt-4 mb-2"
+        >
+          Enter Amount
+        </label>
 
         <div
           className="
-            w-full h-12 relative bottom-2
+            w-full h-12 
             flex items-center gap-3
             px-4
             rounded-xl
@@ -126,39 +134,36 @@ const QuickTransfer = ({ account, onTransferSuccess }) => {
         >
           <input
             type="text"
+            id="amount"
+            inputMode="numeric"
             placeholder="Enter Amount"
             className="
-              w-full bg-transparent outline-none
+              min-w-0 flex-1 bg-transparent outline-none
               text-white placeholder:text-slate-400
               font-serif
-            " value={amount}
-            onChange={(e) => {const value = e.target.value
-              if (/^\d*$/.test(value)) {setAmount(value)}
+            "
+            value={amount}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (/^\d*$/.test(value)) {
+                setAmount(value);
+              }
             }}
           />
 
           <span className="text-cyan-400 font-serif font-semibold">Pkr</span>
-
         </div>
 
-        {error && (
-          <p className="text-red-400 font-serif relative bottom-0 left-1">
-            {error}
-          </p>
-        )}
+        {error && <p className="text-red-400 font-serif mt-2">{error}</p>}
 
-        {message && (
-          <p className="text-cyan-300 font-serif relative bottom-0 left-1">
-            {message}
-          </p>
-        )}
-        
+        {message && <p className="text-cyan-300 font-serif mt-2">{message}</p>}
+
         <button
           type="submit"
           disabled={loading}
           className="
           w-full h-12
-          mt-6 relative bottom-3
+          mt-5
           rounded-xl
          bg-blue-800
          hover:bg-blue-700
@@ -167,11 +172,11 @@ const QuickTransfer = ({ account, onTransferSuccess }) => {
           shadow-[0_0_18px_rgba(37,99,235,0.55)]
           transition-all duration-300
           disabled:opacity-60
-        ">
-        {loading ? "Sending..." : "Send Money"}
-        <FaPaperPlane size={16} />
+        "
+        >
+          {loading ? "Sending..." : "Send Money"}
+          <FaPaperPlane size={16} />
         </button>
-
       </form>
     </div>
   );

@@ -1,23 +1,22 @@
-import React from 'react'
-import {UserRound} from 'lucide-react'
+import React from "react";
+import { UserRound } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 
-
 const LoginFotter = () => {
   return (
-    <div className='flex flex-wrap'>
-      
-    <div className="w-[440px] flex items-center gap-4 my-6">
+    <div className="mx-auto grid w-full max-w-full col-span-3 grid-cols-3 gap-x-2 sm:gap-x-4">
+      <div className="w-full col-span-3 flex items-center gap-4 my-6">
+        <div className="flex-1 h-[1px] bg-white/40 "></div>
+        <p className="text-white/80 text-sm font-serif whitespace-nowrap ">
+          Continue with
+        </p>
+        <div className="flex-1 h-[1px] bg-white/40 "></div>
+      </div>
 
-    <div className="flex-1 h-[1px] bg-white/40 relative left-3"></div>
-    <p className="text-white/80 text-sm font-serif whitespace-nowrap relative left-3">Continue with</p>
-    <div className="flex-1 h-[1px] bg-white/40 relative left-3"></div>
-
-    </div>
-
-    <div className="
-    w-33 h-14
+      <div
+        className="
+    min-w-0 flex-col min-h-16 sm:flex-row sm:min-h-14 text-xs min-[360px]:text-sm sm:text-base
     rounded-4xl
     bg-slate-1000/50
     border border-white/25
@@ -28,14 +27,16 @@ const LoginFotter = () => {
     flex items-center justify-center gap-1
     cursor-pointer
     text-white
-    font-serif mr-3 ml-4
-    ">
-    <UserRound size={23} className='relative bottom-[1px]'/>
-    Username
-    </div>
+    font-serif 
+    "
+      >
+        <UserRound size={23} className="relative bottom-[1px]" />
+        Username
+      </div>
 
-    <div className="
-    w-33 h-14
+      <div
+        className="
+    min-w-0 flex-col min-h-16 sm:flex-row sm:min-h-14 text-xs min-[360px]:text-sm sm:text-base
     rounded-4xl
     bg-slate-1000/50
     border border-white/25
@@ -46,15 +47,17 @@ const LoginFotter = () => {
     flex items-center justify-center gap-1
     cursor-pointer
     text-white
-    text-[18px]
-    font-serif mr-4
-    ">
-    <FcGoogle size={30} className='relative right-1 bottom-0.5'/>
-    Google
-    </div>
+    
+    font-serif 
+    "
+      >
+        <FcGoogle size={30} className="" />
+        Google
+      </div>
 
-    <div className="
-    w-33 h-14
+      <div
+        className="
+    min-w-0 flex-col min-h-16 sm:flex-row sm:min-h-14 text-xs min-[360px]:text-sm sm:text-base
     rounded-4xl
     bg-slate-1000/50
     border border-white/25
@@ -65,15 +68,15 @@ const LoginFotter = () => {
     flex items-center justify-center gap-1
     cursor-pointer
     text-white
-    text-[18px]
+    
     font-serif
-    ">
-    <FaApple size={30} className='relative right-1 bottom-0.5'/>
-    Apple
+    "
+      >
+        <FaApple size={30} className="" />
+        Apple
+      </div>
     </div>
-  
-    </div>
-  )
-}
+  );
+};
 
-export default LoginFotter
+export default LoginFotter;
